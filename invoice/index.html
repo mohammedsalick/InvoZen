@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="InvoZen - Free Invoice Generator by Infyzen. Create. Download. Get paid. Build clean A4 invoices in your browser and export as PDF or PNG.">
+<meta property="og:title" content="InvoZen - Free Invoice Generator by Infyzen">
+<meta property="og:description" content="Create. Download. Get paid. Free, private, browser-based invoice generator with live preview and instant PDF/PNG download.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/brand.png" type="image/png">
+<title>InvoZen - Free Invoice Generator by Infyzen</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="nav">
+ <a class="brand" href="../" title="InvoZen Home"><span class="mark"><img src="../assets/brand.png" alt="InvoZen logo"></span><span class="brandText">InvoZen<small>by Infyzen</small></span></a>
+ <h1>Create. Download. Get paid</h1>
+ <div class="tools">
+  <button id="fresh" class="plain" title="Start a new invoice" aria-label="New invoice"><i data-i="plus"></i><span>New invoice</span></button>
+  <button id="print" aria-label="Print invoice" title="Print invoice"><i data-i="print"></i><span>Print</span></button>
+  <div class="split">
+   <button id="download" class="primary"><i data-i="download"></i><span>Download<span class="desktop"> PDF</span></span></button>
+   <button class="primary" id="options" aria-label="Other download formats" aria-expanded="false" aria-controls="menu"><i data-i="chevron"></i></button>
+   <div id="menu" hidden><button id="png"><i data-i="photo"></i>Download PNG</button></div>
+  </div>
+ </div>
+</div></header>
+<div class="tabs"><button id="editTab" class="active"><i data-i="edit"></i>Edit</button><button id="viewTab"><i data-i="eye"></i>Preview</button></div>
+<main>
+<div class="editor">
+<form id="invoiceForm" autocomplete="off">
+<details open id="sec-details">
+ <summary><i data-i="doc"></i>Invoice details<i data-i="chevron"></i></summary>
+ <div class="fields">
+  <label>Invoice number<input id="number" required maxlength="38" placeholder="INV-001"></label>
+  <label>Currency<select id="cur"><option value="INR">₹ &nbsp; INR – Indian Rupee</option><option value="USD">$ &nbsp; USD – US Dollar</option><option value="EUR">€ &nbsp; EUR – Euro</option><option value="GBP">£ &nbsp; GBP – Pound Sterling</option><option value="AED">AED – UAE Dirham</option><option value="SAR">SAR – Saudi Riyal</option><option value="CAD">C$ &nbsp; CAD – Canadian Dollar</option><option value="AUD">A$ &nbsp; AUD – Australian Dollar</option></select></label>
+  <label>Issue date<input type="date" id="issued" required></label>
+  <label>Due date<input type="date" id="due"></label>
+ </div>
+</details>
+<details open id="sec-from">
+ <summary><i data-i="building"></i>Your business<i data-i="chevron"></i></summary>
+ <div class="business">
+  <div class="logoBox">
+   <input id="file" type="file" hidden accept="image/png,image/jpeg,image/webp">
+   <button id="upload" type="button"><i data-i="upload"></i><span>Upload logo</span><small>PNG, JPG, WebP</small></button>
+   <button type="button" id="remove" hidden title="Remove logo" aria-label="Remove logo"><i data-i="x"></i></button>
+  </div>
+  <label>Company name<input id="from" required maxlength="100" placeholder="Your business name"></label>
+  <label>Email<input id="email" type="email" maxlength="120" placeholder="you@company.com"></label>
+ </div>
+ <details class="extra"><summary><i data-i="plus"></i>Address, phone &amp; GSTIN</summary>
+  <div class="fields">
+   <label class="full">Business address<textarea id="address" rows="2" maxlength="250" placeholder="Street, city, state and PIN code"></textarea></label>
+   <label>Phone<input type="tel" id="phone" maxlength="30"></label><label>GSTIN<input id="gst" maxlength="24"></label>
+  </div>
+ </details>
+</details>
+<details open id="sec-to">
+ <summary><i data-i="user"></i>Bill to<i data-i="chevron"></i></summary>
+ <div class="fields">
+  <label>Client name<input id="to" required maxlength="100" placeholder="Client or company"></label>
+  <label>Client email<input type="email" id="toEmail" maxlength="120" placeholder="client@company.com"></label>
+ </div>
+ <details class="extra"><summary><i data-i="plus"></i>Address, phone &amp; GSTIN</summary>
+  <div class="fields">
+   <label class="full">Client address<textarea id="toAddress" rows="2" maxlength="250" placeholder="Street, city, state and PIN code"></textarea></label>
+   <label>Phone<input type="tel" id="toPhone" maxlength="30"></label><label>GSTIN<input id="toGst" maxlength="24"></label>
+  </div>
+ </details>
+</details>
+<details open id="sec-items">
+ <summary><i data-i="list"></i>Line items<i data-i="chevron"></i></summary>
+ <div class="row captions"><span>Item description</span><span>Qty</span><span>Rate (<b class="symbol">₹</b>)</span></div>
+ <div id="rows"></div>
+ <button id="add" type="button"><i data-i="plus"></i>Add item</button>
+</details>
+<details open id="sec-payment">
+ <summary><i data-i="wallet"></i>Payment details<i data-i="chevron"></i></summary>
+ <div class="fields">
+  <label>Discount (%)<input id="discount" type="number" min="0" max="100" step=".01" placeholder="0" inputmode="decimal"></label>
+  <label>Tax / GST (%)<input id="tax" type="number" min="0" max="100" step=".01" placeholder="0" inputmode="decimal"></label>
+  <label>Advance paid (<b class="symbol">₹</b>)<input id="paid" type="number" min="0" step=".01" inputmode="decimal" placeholder="0.00"></label>
+  <label>Payment method<input id="method" maxlength="75" placeholder="UPI, bank transfer, cash"></label>
+  <label class="full">Payment instructions<textarea rows="2" id="payment" maxlength="360" placeholder="UPI ID or bank details"></textarea></label>
+ </div>
+</details>
+<details open id="sec-notes">
+ <summary><i data-i="edit"></i>Notes &amp; terms<i data-i="chevron"></i></summary>
+ <div class="fields">
+  <label class="full">Notes<textarea id="note" maxlength="500" rows="2"></textarea></label>
+  <label class="full">Terms &amp; conditions<textarea id="terms" maxlength="700" rows="3" placeholder="Add payment terms or service validity"></textarea></label>
+  <label>Document title<input id="title" maxlength="26" required value="Invoice"></label>
+  <label>Authorised by<input id="signature" maxlength="80" placeholder="Name or team"></label>
+ </div>
+</details>
+<details id="sec-blocks">
+ <summary><i data-i="layers"></i>Custom blocks<i data-i="chevron"></i></summary>
+ <p class="sectionHint">Add extra sections to your invoice and drag them anywhere in the live preview.</p>
+ <div id="customBlocksList"></div>
+ <button id="addBlockEditor" type="button" class="addBlockBtn"><i data-i="plus"></i>Add component</button>
+</details>
+<p class="privacy"><i data-i="lock"></i>Reloading clears your entries and logo. Download your invoice first.</p>
+</form>
+</div>
+<section class="workspace" aria-label="Invoice preview">
+ <div class="previewTools">
+  <h2><i data-i="eye"></i>Live preview</h2>
+  <div class="toolWrap">
+   <button class="toolBtn" id="addBlockBtn" type="button" aria-expanded="false" aria-controls="blockMenu" title="Add component to invoice"><i data-i="plus"></i><span>Add</span></button>
+   <div id="blockMenu" class="popover" hidden role="menu">
+    <button type="button" role="menuitem" data-add-block="text"><i data-i="doc"></i><span>Text block</span></button>
+    <button type="button" role="menuitem" data-add-block="badge"><i data-i="tag"></i><span>Highlight badge</span></button>
+    <button type="button" role="menuitem" data-add-block="kv"><i data-i="list"></i><span>Key-value info</span></button>
+    <button type="button" role="menuitem" data-add-block="sigline"><i data-i="edit"></i><span>Signature line</span></button>
+    <button type="button" role="menuitem" data-add-block="divider"><i data-i="minus"></i><span>Divider rule</span></button>
+    <button type="button" role="menuitem" data-add-block="spacer"><i data-i="expand"></i><span>Spacer</span></button>
+   </div>
+  </div>
+  <button class="toolBtn" id="resetLayout" type="button" hidden title="Reset component order and sizes"><i data-i="reset"></i><span>Reset</span></button>
+  <div class="densityGroup" role="group" aria-label="Invoice size">
+   <button type="button" id="scaleDown" title="Shrink invoice to fit on one page" aria-label="Reduce invoice size">&minus;</button>
+   <span id="scaleLabel">100%</span>
+   <button type="button" id="scaleUp" title="Enlarge invoice text and spacing" aria-label="Increase invoice size">+</button>
+  </div>
+  <div class="colorWrap">
+   <div id="palette" role="group" aria-label="Invoice accent colour"></div>
+   <button type="button" id="customColorBtn" class="colorTrigger" aria-label="Custom RGB / Hex colour" aria-expanded="false" aria-controls="colorPopover" title="Custom RGB / Hex colour"></button>
+   <div id="colorPopover" class="popover colorPop" hidden>
+    <div class="colorPopHead">
+     <strong>Custom colour</strong>
+     <input type="color" id="colorPicker" value="#ff702f" aria-label="Pick colour">
+    </div>
+    <label class="hexRow"><span>HEX</span><input type="text" id="hexInput" maxlength="7" value="#ff702f" spellcheck="false" aria-label="Hex colour code"></label>
+    <div class="rgbRow">
+     <label><span>R</span><input type="number" id="rgbR" min="0" max="255" value="255" inputmode="numeric"></label>
+     <label><span>G</span><input type="number" id="rgbG" min="0" max="255" value="112" inputmode="numeric"></label>
+     <label><span>B</span><input type="number" id="rgbB" min="0" max="255" value="47" inputmode="numeric"></label>
+    </div>
+   </div>
+  </div>
+  <button class="plain" id="expand" aria-label="Expand preview" title="Expand preview"><i data-i="expand"></i></button>
+ </div>
+ <p class="dragHint">Drag any block or use &uarr;/&darr; to reorder &middot; &minus;/+ to resize &middot; Double-click to edit</p>
+ <div id="pages"></div>
+ <div class="previewFoot"><i data-i="lock"></i> Your details stay in this tab and clear on reload.</div>
+</section>
+</main>
+<dialog id="newDialog">
+ <h2>Start a new invoice?</h2>
+ <p>This clears the current client, charges and payment details. Download your invoice first if you need a copy.</p>
+ <label><input type="checkbox" id="keep" checked>Keep my business details and logo</label>
+ <div><button id="cancel">Cancel</button><button id="clear" class="primary">New invoice</button></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>Please enable JavaScript to calculate and export your invoice.</noscript>
+</body>
+</html>

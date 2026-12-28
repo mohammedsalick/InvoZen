@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="InvoZen - Free Invoice Generator by Infyzen. Create. Download. Get paid. Build clean A4 invoices in your browser and export as PDF or PNG.">
+<meta property="og:title" content="InvoZen - Free Invoice Generator by Infyzen">
+<meta property="og:description" content="Create. Download. Get paid. Free, private, browser-based invoice generator with live preview and instant PDF/PNG download.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/brand.png" type="image/png">
+<title>InvoZen - Free Invoice Generator by Infyzen</title>
+<link rel="stylesheet" href="style.css">
+<script>
+if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.html')) {
+  history.replaceState(null, '', './' + location.search + location.hash);
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="./" aria-label="InvoZen Home">
+      <span class="mark"><img src="assets/brand.png" alt="InvoZen logo"></span>
+      <span class="brandText">InvoZen<small>by Infyzen</small></span>
+    </a>
+    <a class="btn primary" href="invoice/">Open Generator</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="heroCopy">
+      <p class="badge">Free &middot; No sign-up &middot; 100% private</p>
+      <h1>Create. Download.<br><span>Get paid.</span></h1>
+      <p class="lead"><strong>InvoZen</strong> is a free invoice generator by <strong>Infyzen</strong>. Craft crisp, GST-ready A4 invoices right in your browser with live preview and instant PDF or PNG export.</p>
+      <div class="actions">
+        <a class="btn primary lg" href="invoice/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Create an Invoice
+        </a>
+        <span class="metaNote">No account required. Works offline after load.</span>
+      </div>
+    </div>
+
+    <div class="heroPreview" aria-hidden="true">
+      <div class="paper">
+        <svg class="corner" viewBox="0 0 260 150" fill="none">
+          <path d="M12 -4C85 2 145 110 262 56" stroke="#ff702f" stroke-opacity=".35"/>
+          <path d="M34 -4C102 10 156 96 262 42" stroke="#ff702f" stroke-opacity=".48"/>
+          <path d="M56 -4C118 18 168 82 262 28" stroke="#ff702f" stroke-opacity=".6"/>
+          <path d="M78 -4C135 26 180 68 262 14" stroke="#ff702f" stroke-opacity=".75"/>
+          <path d="M100 -4C152 34 192 54 262 2" stroke="#ff702f" stroke-opacity=".9"/>
+        </svg>
+        <div class="paperTop">
+          <span class="swatch"></span>
+          <div class="paperTitle">INVOICE</div>
+          <div class="paperNum">#INV-001</div>
+        </div>
+        <div class="paperMeta">
+          <div><small>FROM</small><strong>John Doe</strong><span>john@gmail.com</span></div>
+          <div><small>BILL TO</small><strong>Studio North</strong><span>hello@studionorth.example</span></div>
+        </div>
+        <div class="paperTable">
+          <div class="tHead"><span>ITEM</span><span>AMOUNT</span></div>
+          <div class="tRow"><span>UI design</span><span>&#8377;18,500.00</span></div>
+          <div class="tRow"><span>Web development</span><span>&#8377;24,000.00</span></div>
+          <div class="tRow"><span>Hosting &amp; support</span><span>&#8377;7,500.00</span></div>
+        </div>
+        <div class="paperTotal">
+          <span>TOTAL DUE</span>
+          <strong>&#8377;50,000.00</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-label="Key features">
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6Q4 2 4 4v16q0 2 2 2h12q2 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"/></svg>
+      </div>
+      <h2>Create effortlessly</h2>
+      <p>Add your logo, line items, discounts, tax/GST, advance payments, notes, and accent colour with instant live preview.</p>
+    </div>
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+      </div>
+      <h2>Download &amp; print</h2>
+      <p>Export crisp, high-resolution A4 PDF or PNG files ready to share with clients, or print directly from your browser.</p>
+    </div>
+    <div class="card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+      </div>
+      <h2>Private by design</h2>
+      <p>Everything runs locally inside your tab. Your client details, amounts, and logo never leave your device.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <span><strong>InvoZen</strong> &mdash; Free Invoice Generator by <strong>Infyzen</strong></span>
+    <span class="tagline">Create. Download. Get paid</span>
+  </div>
+</footer>
+</body>
+</html>
+
