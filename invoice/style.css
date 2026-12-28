@@ -31,8 +31,16 @@ h1{margin-left:20px;border-left:1px solid #d7dade;padding-left:20px;font-size:.9
 .split{position:relative;box-shadow:0 2px 4px #b340151a;border-radius:9px}
 #download{border-radius:9px 0 0 9px}
 #options{border-radius:0 9px 9px 0;padding:0 10px;border-left:1px solid #ffffff55}
-#menu{position:absolute;top:calc(100% + 7px);right:0;border-radius:10px;box-shadow:0 5px 25px #24242b20;padding:5px;background:white;border:1px solid var(--edge)}
-#menu button{border:none}
+#menu{position:absolute;top:calc(100% + 8px);right:0;min-width:236px;border-radius:12px;box-shadow:0 12px 34px #181a2024,0 0 0 1px #00000008;padding:6px;background:white;border:1px solid var(--edge);z-index:30}
+#menu button{width:100%;border:0;border-radius:8px;justify-content:flex-start;padding:9px 11px;min-height:0;gap:11px;text-align:left;background:transparent}
+#menu button:hover{background:#f5f5f7;color:var(--dark)}
+#menu button i{color:var(--primary);flex:none}
+#menu button i svg{width:18px;height:18px}
+#menu .menuText{display:flex;flex-direction:column;line-height:1.25}
+#menu .menuText strong{font-size:.86rem;font-weight:600;color:var(--ink)}
+#menu button:hover .menuText strong{color:var(--dark)}
+#menu .menuText small{font-size:.72rem;font-weight:400;color:var(--muted);margin-top:1px}
+#menu .menuSep{height:1px;background:var(--edge);margin:5px 8px}
 .tabs{display:none}
 main{display:grid;grid-template-columns:var(--left) 1fr;align-items:start}
 .editor{padding:0 clamp(26px,4.25vw,88px) 38px;min-width:0}

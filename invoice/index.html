@@ -24,7 +24,14 @@
   <div class="split">
    <button id="download" class="primary"><i data-i="download"></i><span>Download<span class="desktop"> PDF</span></span></button>
    <button class="primary" id="options" aria-label="Other download formats" aria-expanded="false" aria-controls="menu"><i data-i="chevron"></i></button>
-   <div id="menu" hidden><button id="png"><i data-i="photo"></i>Download PNG</button></div>
+   <div id="menu" hidden role="menu" aria-label="Download formats">
+    <button type="button" role="menuitem" data-download="pdf"><i data-i="doc"></i><span class="menuText"><strong>Download as PDF</strong><small>A4 document (recommended)</small></span></button>
+    <button type="button" role="menuitem" data-download="png"><i data-i="photo"></i><span class="menuText"><strong>Download as PNG</strong><small>Lossless sharp image</small></span></button>
+    <button type="button" role="menuitem" data-download="jpg"><i data-i="photo"></i><span class="menuText"><strong>Download as JPG</strong><small>Compact photo format</small></span></button>
+    <button type="button" role="menuitem" data-download="webp"><i data-i="photo"></i><span class="menuText"><strong>Download as WebP</strong><small>Lightweight web image</small></span></button>
+    <div class="menuSep" role="separator"></div>
+    <button type="button" role="menuitem" id="menuPrint"><i data-i="print"></i><span class="menuText"><strong>Print invoice</strong><small>Open print dialog</small></span></button>
+   </div>
   </div>
  </div>
 </div></header>

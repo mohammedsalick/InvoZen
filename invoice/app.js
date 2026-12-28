@@ -953,9 +953,11 @@ async function download(ext){
       const data=await Promise.all(pages.map(async c=>({width:c.width,height:c.height,data:new Uint8Array(await (await blobOf(c,'image/jpeg')).arrayBuffer())})));
       saveFile(pdfFile(data),ext);
     }else{
+      const mimeMap={png:'image/png',jpg:'image/jpeg',webp:'image/webp'};
+      const mime=mimeMap[ext]||'image/png';
       let target=pages[0];
       if(pages.length>1){
-        if(pages.length>10){notify('For more than ten pages, use Download PDF.');return}
+        if(pages.length>10){notify('For more than ten pages, use Download as PDF.');return}
         target=document.createElement('canvas');
         const scale=Math.min(SCALE,Math.sqrt(15000000/(W*H*pages.length)));
         target.width=Math.floor(W*scale);
@@ -964,13 +966,17 @@ async function download(ext){
         const ctx=target.getContext('2d');
         pages.forEach((c,i)=>ctx.drawImage(c,0,i*unit,target.width,unit));
       }
-      saveFile(await blobOf(target,'image/png'),ext);
+      const blob=await blobOf(target,mime);
+      saveFile(blob,ext);
     }
   }catch{notify('The download failed. Use Print to save a PDF.')}
   finally{$('download').disabled=$('options').disabled=false}
 }
 $('download').onclick=()=>download('pdf');
-$('png').onclick=()=>download('png');
+document.querySelectorAll('[data-download]').forEach(btn=>{
+  btn.onclick=()=>{menu(false);download(btn.dataset.download)};
+});
+$('menuPrint').onclick=()=>{menu(false);if(valid())window.print()};
 $('print').onclick=()=>{if(valid())window.print()};
 initialise(true);
 document.fonts.ready.then(render);
