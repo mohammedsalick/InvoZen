@@ -572,7 +572,7 @@ function render(){
       const numSz=Math.max(9.5,13*sc);
       const step=Math.round(18*sc);
       for(const item of lines){
-        const chunks=wrap(item.desc||'—',190,itemSz);
+        const chunks=wrap(item.desc||'-',190,itemSz);
         const h=Math.round(46*sc)+step*(chunks.length-1);
         if(y+h>739){finish();pageStart();tableHead(sc)}
         const baseY=y+Math.round(28*sc);
@@ -713,7 +713,7 @@ function buildOverlays(boxes){
     el.style.width=((W-56)/W*100)+'%';
     el.style.top=(b.top/H*100)+'%';
     el.style.height=(Math.max(22,b.bottom-b.top)/H*100)+'%';
-    el.title=b.label+' — Drag or use ↑/↓ to reorder, −/+ to resize, double-click to edit';
+    el.title=b.label+': Drag or use ↑/↓ to reorder, −/+ to resize, double-click to edit';
 
     const bar=document.createElement('div');
     bar.className='dragBar';

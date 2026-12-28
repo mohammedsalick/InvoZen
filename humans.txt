@@ -1,6 +1,6 @@
 /* TEAM */
   Creator: Infyzen
-  Product: InvoZen — Free Invoice Generator
+  Product: InvoZen - Free Invoice Generator
   Tagline: Create. Download. Get paid
 
 /* SITE */

@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="assets/brand.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="author" href="humans.txt">
-<link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt — Structured documentation for AI agents">
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt: Structured documentation for AI agents">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -127,25 +127,30 @@ if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.ht
 </script>
 </head>
 <body>
-<header>
+<div id="scrollProgress" aria-hidden="true"></div>
+<header id="siteHeader">
   <div class="nav">
     <a class="brand" href="./" aria-label="InvoZen Home">
       <span class="mark"><img src="assets/brand.png" alt="InvoZen logo"></span>
       <span class="brandText">InvoZen<small>by Infyzen</small></span>
     </a>
-    <nav class="navLinks" aria-label="Primary navigation">
+    <nav class="navCenter" aria-label="Primary navigation">
       <a href="#features">Features</a>
+      <a href="#showcase">Preview</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
-      <a class="btn primary" href="invoice/">Open Generator</a>
+      <a href="https://infyzen.in" target="_blank" rel="noopener" class="extLink">Infyzen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
     </nav>
+    <div class="navRight">
+      <a class="btn primary" href="invoice/">Open Generator<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
   </div>
 </header>
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="heroCopy">
-      <p class="badge">Free &middot; No sign-up &middot; 100% private</p>
+      <p class="badge"><span class="dot"></span>Free &middot; No sign-up &middot; 100% private</p>
       <h1 id="hero-title">Create. Download.<br><span>Get paid.</span></h1>
       <p class="lead"><strong>InvoZen</strong> is a free invoice generator by <strong>Infyzen</strong>. Craft crisp, GST-ready A4 invoices right in your browser with drag-and-drop editing, RGB colours, watermark logo, and instant PDF or PNG export.</p>
       <div class="actions">
@@ -153,18 +158,25 @@ if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.ht
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           Create an Invoice
         </a>
-        <span class="metaNote">No account required. Works directly in your browser.</span>
+        <a class="btn ghost lg" href="#features">Explore features</a>
+      </div>
+      <div class="heroChecks" aria-label="Highlights">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account needed</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Instant PDF &amp; PNG</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Runs in your tab</span>
       </div>
     </div>
 
-    <div class="heroPreview" aria-hidden="true">
-      <div class="paper">
-        <svg class="corner" viewBox="0 0 260 150" fill="none">
-          <path d="M12 -4C85 2 145 110 262 56" stroke="#ff702f" stroke-opacity=".35"/>
-          <path d="M34 -4C102 10 156 96 262 42" stroke="#ff702f" stroke-opacity=".48"/>
-          <path d="M56 -4C118 18 168 82 262 28" stroke="#ff702f" stroke-opacity=".6"/>
-          <path d="M78 -4C135 26 180 68 262 14" stroke="#ff702f" stroke-opacity=".75"/>
-          <path d="M100 -4C152 34 192 54 262 2" stroke="#ff702f" stroke-opacity=".9"/>
+    <div class="heroPreview">
+      <div class="previewGlow" aria-hidden="true"></div>
+      <div class="paper" id="demoPaper" style="--demo:#ff702f;--demo-hi:#ff803f">
+        <div class="watermark" id="demoWatermark" hidden aria-hidden="true">JD</div>
+        <svg class="corner" viewBox="0 0 260 150" fill="none" aria-hidden="true">
+          <path d="M12 -4C85 2 145 110 262 56" stroke="var(--demo)" stroke-opacity=".35"/>
+          <path d="M34 -4C102 10 156 96 262 42" stroke="var(--demo)" stroke-opacity=".48"/>
+          <path d="M56 -4C118 18 168 82 262 28" stroke="var(--demo)" stroke-opacity=".6"/>
+          <path d="M78 -4C135 26 180 68 262 14" stroke="var(--demo)" stroke-opacity=".75"/>
+          <path d="M100 -4C152 34 192 54 262 2" stroke="var(--demo)" stroke-opacity=".9"/>
         </svg>
         <div class="paperTop">
           <span class="swatch"></span>
@@ -186,30 +198,141 @@ if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.ht
           <strong>&#8377;50,000.00</strong>
         </div>
       </div>
+      <div class="demoBar" role="group" aria-label="Try live preview accent colour">
+        <span class="demoLabel">Try it:</span>
+        <button type="button" class="demoSwatch active" style="--c:#ff702f" data-demo="#ff702f" data-hi="#ff803f" aria-label="Orange accent"></button>
+        <button type="button" class="demoSwatch" style="--c:#3779eb" data-demo="#3779eb" data-hi="#81b5ff" aria-label="Blue accent"></button>
+        <button type="button" class="demoSwatch" style="--c:#10967c" data-demo="#10967c" data-hi="#56dabe" aria-label="Green accent"></button>
+        <button type="button" class="demoSwatch" style="--c:#8654dc" data-demo="#8654dc" data-hi="#c0a1ff" aria-label="Purple accent"></button>
+        <button type="button" class="demoSwatch" style="--c:#34363e" data-demo="#34363e" data-hi="#ffffff" aria-label="Charcoal accent"></button>
+        <span class="demoSep" aria-hidden="true"></span>
+        <button type="button" class="demoChip" id="demoWmToggle" aria-pressed="false">Watermark</button>
+      </div>
     </div>
   </section>
 
-  <section id="features" class="section features" aria-label="Key features">
-    <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6Q4 2 4 4v16q0 2 2 2h12q2 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"/></svg>
-      </div>
-      <h2>Drag, resize &amp; customize</h2>
-      <p>Reorder any section directly on the live preview, adjust global or per-block sizing to fit one page, and add custom blocks like badges, dividers, and signature lines.</p>
+  <section class="section stats" aria-label="InvoZen highlights">
+    <div class="stat"><strong data-count="0" data-prefix="$">$0</strong><span>Free forever</span></div>
+    <div class="stat"><strong data-count="100" data-suffix="%">100%</strong><span>Client-side privacy</span></div>
+    <div class="stat"><strong data-count="8" data-suffix="+">8+</strong><span>World currencies</span></div>
+    <div class="stat"><strong>A4</strong><span>PDF, PNG &amp; Print</span></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marqueeTrack">
+      <span>Live A4 Preview</span><i>&bull;</i>
+      <span>Drag &amp; Arrange</span><i>&bull;</i>
+      <span>RGB &amp; Hex Colours</span><i>&bull;</i>
+      <span>Logo Watermark</span><i>&bull;</i>
+      <span>GST &amp; Discounts</span><i>&bull;</i>
+      <span>Custom Components</span><i>&bull;</i>
+      <span>Instant PDF &amp; PNG</span><i>&bull;</i>
+      <span>100% Client-Side</span><i>&bull;</i>
+      <span>Live A4 Preview</span><i>&bull;</i>
+      <span>Drag &amp; Arrange</span><i>&bull;</i>
+      <span>RGB &amp; Hex Colours</span><i>&bull;</i>
+      <span>Logo Watermark</span><i>&bull;</i>
+      <span>GST &amp; Discounts</span><i>&bull;</i>
+      <span>Custom Components</span><i>&bull;</i>
+      <span>Instant PDF &amp; PNG</span><i>&bull;</i>
+      <span>100% Client-Side</span><i>&bull;</i>
     </div>
-    <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
-      </div>
-      <h2>RGB colours &amp; logo watermark</h2>
-      <p>Pick any preset or custom RGB/Hex colour with automatic contrast. Upload your logo to place it as a subtle centered watermark across every A4 page.</p>
+  </div>
+
+  <section id="features" class="section" aria-labelledby="features-title">
+    <div class="sectionHead">
+      <h2 id="features-title">Everything you need to bill like a pro</h2>
+      <p>Designed for freelancers, agencies, and small businesses who want speed without bloated software.</p>
     </div>
-    <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+    <div class="bento">
+      <article class="card wide">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"/></svg>
+        </div>
+        <h2>Drag, arrange &amp; resize from preview</h2>
+        <p>Reorder the header, parties, line items, totals, notes, and custom sections right on the live A4 canvas using drag-and-drop or Up/Down arrows. Adjust global or per-block sizing (70%–130%) to fit neatly on one page.</p>
+        <div class="miniFlow" aria-hidden="true">
+          <span>Header</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16m0-16-3 3m3-3 3 3M17 20V4m0 16-3-3m3 3 3-3"/></svg>
+          <span>Parties</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16m0-16-3 3m3-3 3 3M17 20V4m0 16-3-3m3 3 3-3"/></svg>
+          <span>Items</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16m0-16-3 3m3-3 3 3M17 20V4m0 16-3-3m3 3 3-3"/></svg>
+          <span class="accentPill">Totals</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2Z"/></svg>
+        </div>
+        <h2>RGB &amp; Hex colours</h2>
+        <p>Use quick preset swatches or pick any exact RGB/Hex colour. Contrast on the Total Due bar adjusts automatically.</p>
+        <div class="dotRow" aria-hidden="true"><i style="background:#ff702f"></i><i style="background:#3779eb"></i><i style="background:#10967c"></i><i style="background:#8654dc"></i><i class="rainbow"></i></div>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg>
+        </div>
+        <h2>Background logo watermark</h2>
+        <p>Upload PNG, JPG, or WebP logos and InvoZen places them as a subtle centered watermark across every A4 page.</p>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h2>Custom components</h2>
+        <p>Drop in text blocks, highlight badges, key-value reference details, signature lines, divider rules, and spacers.</p>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        </div>
+        <h2>Zero-server privacy</h2>
+        <p>Every calculation and PDF export happens locally in your browser tab. Your data and logo never touch a server.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="showcase" class="parallaxBand" aria-label="Invoice craftsmanship showcase">
+    <div class="parallaxInner">
+      <p class="eyebrow">DESIGNED BY INFYZEN</p>
+      <h2>Built for clarity.<br><span>Ready for print.</span></h2>
+      <p class="parallaxSub">Every pixel of your invoice is rendered on a high-resolution A4 canvas so your preview, PDF, PNG, and printed copy match effortlessly.</p>
+      <div class="parallaxStage" id="zoomStage">
+        <div class="parallaxGlow" aria-hidden="true"></div>
+        <div class="parallaxFrame" id="zoomFrame">
+          <div class="frameBar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="urlPill">invozen.infyzen.in/invoice/</span>
+            <span class="frameTag">A4 &middot; 300 DPI Feel</span>
+          </div>
+          <div class="frameBody">
+            <div class="miniEditor" aria-hidden="true">
+              <div class="meHead">Editor</div>
+              <div class="meLine w80"></div>
+              <div class="meLine w60"></div>
+              <div class="meRow"><span></span><span></span></div>
+              <div class="meLine w90"></div>
+              <div class="meLine w50"></div>
+              <div class="meBtn">Download PDF</div>
+            </div>
+            <div class="miniCanvas" aria-hidden="true">
+              <div class="mcAccent"></div>
+              <div class="mcTitle">INVOICE</div>
+              <div class="mcNum">#INV-204</div>
+              <div class="mcLine"></div>
+              <div class="mcItem"><span>Brand Identity System</span><strong>&#8377;25,000</strong></div>
+              <div class="mcItem"><span>Responsive Website</span><strong>&#8377;40,000</strong></div>
+              <div class="mcItem"><span>SEO &amp; Performance</span><strong>&#8377;12,000</strong></div>
+              <div class="mcTotal"><span>TOTAL DUE</span><strong>&#8377;77,000.00</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="floatChip c1" aria-hidden="true">Drag &amp; Drop Layout</div>
+        <div class="floatChip c2" aria-hidden="true">RGB / Hex Colours</div>
+        <div class="floatChip c3" aria-hidden="true">Logo Watermark</div>
+        <div class="floatChip c4" aria-hidden="true">100% Private</div>
       </div>
-      <h2>100% private &amp; instant export</h2>
-      <p>Everything runs locally inside your browser tab—no sign-up, no server storage. Export crisp A4 PDF, high-resolution PNG, or print in one click.</p>
     </div>
   </section>
 
@@ -232,7 +355,7 @@ if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.ht
       <div class="step">
         <span class="stepNum">03</span>
         <h3>Download &amp; get paid</h3>
-        <p>Export a sharp A4 PDF, download a PNG image, or print directly from your browser—completely free.</p>
+        <p>Export a sharp A4 PDF, download a PNG image, or print directly from your browser. Completely free.</p>
       </div>
     </div>
   </section>
@@ -282,20 +405,178 @@ if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.ht
       <h2>Ready to send your next invoice?</h2>
       <p>Open the editor and create a polished A4 invoice right now.</p>
     </div>
-    <a class="btn primary lg" href="invoice/">Create an Invoice</a>
+    <div class="ctaActions">
+      <a class="btn primary lg" href="invoice/">Create an Invoice</a>
+      <a class="btn ctaGhost lg" href="#how">See how it works</a>
+    </div>
   </section>
 </main>
 
-<footer>
-  <div class="foot">
-    <span><strong>InvoZen</strong> &mdash; Free Invoice Generator by <strong>Infyzen</strong></span>
-    <div class="footLinks">
-      <a href="invoice/">Generator</a>
+<footer class="siteFooter">
+  <div class="footGrid">
+    <div class="footBrand">
+      <a class="brand" href="./" aria-label="InvoZen Home">
+        <span class="mark"><img src="assets/brand.png" alt="InvoZen logo"></span>
+        <span class="brandText">InvoZen<small>by Infyzen</small></span>
+      </a>
+      <p class="footDesc">Create. Download. Get paid. A free, privacy-first A4 invoice generator crafted by <strong>Infyzen</strong> (Software &amp; IT Solutions).</p>
+    </div>
+    <div class="footCol">
+      <h3>Product</h3>
+      <a href="invoice/">Open Generator</a>
+      <a href="#features">Features</a>
+      <a href="#showcase">Live Preview</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footCol">
+      <h3>Infyzen</h3>
+      <a href="https://infyzen.in" target="_blank" rel="noopener" class="extLink">infyzen.in<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      <a href="https://infyzen.in" target="_blank" rel="noopener">Web Development</a>
+      <a href="https://infyzen.in" target="_blank" rel="noopener">Mobile Apps</a>
+      <a href="https://infyzen.in" target="_blank" rel="noopener">UI/UX Design</a>
+    </div>
+    <div class="footCol">
+      <h3>Resources</h3>
       <a href="llms.txt">llms.txt</a>
       <a href="humans.txt">humans.txt</a>
+      <a href="sitemap.xml">sitemap.xml</a>
+      <a href="robots.txt">robots.txt</a>
+    </div>
+  </div>
+  <div class="footBottom">
+    <span class="footCopy">&copy; <span id="currentYear"></span> <strong>InvoZen</strong> &middot; Crafted by <a href="https://infyzen.in" target="_blank" rel="noopener"><strong>Infyzen</strong></a></span>
+    <div class="footBottomRight">
+      <span class="privacyPill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v10H5ZM8 11V7a4 4 0 0 1 8 0v4"/></svg>100% Client-Side</span>
       <span class="tagline">Create. Download. Get paid</span>
     </div>
   </div>
 </footer>
+<script>
+// Dynamic copyright year
+document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+// Hero live accent & watermark demo
+const demoPaper = document.getElementById('demoPaper');
+const swatches = document.querySelectorAll('.demoSwatch');
+swatches.forEach(btn => {
+  btn.addEventListener('click', () => {
+    swatches.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    demoPaper.style.setProperty('--demo', btn.dataset.demo);
+    demoPaper.style.setProperty('--demo-hi', btn.dataset.hi);
+  });
+});
+const wmBtn = document.getElementById('demoWmToggle');
+const wmEl = document.getElementById('demoWatermark');
+wmBtn.addEventListener('click', () => {
+  const on = wmEl.hidden;
+  wmEl.hidden = !on;
+  wmBtn.setAttribute('aria-pressed', on);
+});
+
+// Header scroll state, progress beam & smooth Zoom Parallax
+const siteHeader = document.getElementById('siteHeader');
+const scrollProgress = document.getElementById('scrollProgress');
+const zoomStage = document.getElementById('zoomStage');
+const zoomFrame = document.getElementById('zoomFrame');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ticking = false;
+let tiltX = 0, tiltY = 0;
+
+function applyHeroTransform() {
+  if (!demoPaper || reducedMotion) return;
+  const sy = window.scrollY || 0;
+  const heroProgress = Math.min(1, sy / 650);
+  const hScale = 1 + heroProgress * 0.05;
+  const hY = heroProgress * -18;
+  demoPaper.style.transform = `perspective(900px) translate3d(0, ${hY.toFixed(1)}px, 0) scale(${hScale.toFixed(4)}) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+}
+
+function updateScrollFX() {
+  const sy = window.scrollY || 0;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  siteHeader.classList.toggle('scrolled', sy > 16);
+  if (scrollProgress) {
+    scrollProgress.style.transform = `scaleX(${Math.min(1, sy / maxScroll).toFixed(4)})`;
+  }
+
+  if (!reducedMotion) {
+    if (sy < 900) applyHeroTransform();
+
+    if (zoomStage && zoomFrame) {
+      const rect = zoomStage.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+      const scale = 0.88 + progress * 0.16;
+      const lift = (0.5 - progress) * 28;
+      zoomFrame.style.transform = `translate3d(0, ${lift.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    }
+  }
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(updateScrollFX);
+    ticking = true;
+  }
+}, { passive: true });
+updateScrollFX();
+
+// Subtle 3D tilt on hero invoice preview (desktop pointer)
+if (!reducedMotion && demoPaper && window.matchMedia('(pointer: fine)').matches) {
+  const previewWrap = demoPaper.parentElement;
+  previewWrap.addEventListener('pointermove', e => {
+    const r = demoPaper.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    tiltX = -py * 7;
+    tiltY = px * 8;
+    applyHeroTransform();
+  });
+  previewWrap.addEventListener('pointerleave', () => {
+    tiltX = 0; tiltY = 0;
+    applyHeroTransform();
+  });
+}
+
+// Staggered scroll reveal & animated stat counters
+function animateCount(el) {
+  const target = Number(el.dataset.count);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  if (target === 0) { el.textContent = prefix + '0' + suffix; return; }
+  const start = performance.now(), dur = 750;
+  function frame(now) {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = prefix + Math.round(target * eased) + suffix;
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+if (!reducedMotion && 'IntersectionObserver' in window) {
+  const revealGroups = ['.stats .stat', '.bento .card', '.steps .step', '.metaStrip .metaBox', '.faqList details', '.ctaBand'];
+  revealGroups.forEach(sel => {
+    document.querySelectorAll(sel).forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i % 4) * 65 + 'ms';
+    });
+  });
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        const counter = entry.target.querySelector('[data-count]');
+        if (counter) animateCount(counter);
+        io.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.14 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+</script>
 </body>
 </html>
