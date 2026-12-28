@@ -457,6 +457,15 @@ function render(){
     ctx=canvas.getContext('2d',{alpha:false});
     ctx.setTransform(SCALE,0,0,SCALE,0,0);
     box(0,0,W,H,paper);
+    if(logo){
+      const maxW=320,maxH=320;
+      const ratio=Math.min(maxW/logo.naturalWidth,maxH/logo.naturalHeight);
+      const dw=logo.naturalWidth*ratio,dh=logo.naturalHeight*ratio;
+      ctx.save();
+      ctx.globalAlpha=0.09;
+      ctx.drawImage(logo,(W-dw)/2,(H-dh)/2,dw,dh);
+      ctx.restore();
+    }
     words=[];
     if(page===1){
       ornament();
@@ -480,12 +489,6 @@ function render(){
     let base=y;
     small(caption,x,base);
     base+=Math.round(24*sc);
-    if(showLogo&&logo){
-      const ratio=Math.min((155*sc)/logo.naturalWidth,(50*sc)/logo.naturalHeight);
-      const height=ratio*logo.naturalHeight;
-      ctx.drawImage(logo,x,base-11,logo.naturalWidth*ratio,height);
-      base+=height+Math.round(11*sc);
-    }
     const nameSz=17*sc,fieldSz=13*sc;
     for(const s of wrap(name,222,nameSz,true)){
       text(s,x,base,nameSz,true,ink,'left',224,-.35);base+=Math.round(21*sc);
