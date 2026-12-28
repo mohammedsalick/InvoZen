@@ -14,7 +14,7 @@ InvoZen is a free, zero-dependency, browser-based invoice generator built by Inf
 
 - **Live A4 Preview**: High-resolution canvas rendering identical across preview, Print, PDF, and PNG.
 - **Drag & Arrange Layout**: Reorder invoice sections (Header & dates, From & Bill to, Line items, Totals, Payment details, Notes, Terms & conditions, Authorised by, and custom blocks) directly from the preview or via Up/Down controls.
-- **Resize & Fit to Page**: Global invoice density control (70%–120%) plus per-block size scaling (70%–130%).
+- **Resize & Fit to Page**: Global invoice density control (40% to 120%) plus per-block size scaling (40% to 130%).
 - **Custom Components**: Add Text blocks, Highlight badges, Key-value info blocks, Signature lines, Divider rules, and Spacers.
 - **RGB / Hex Colours**: 5 preset swatches plus a custom colour picker with live Hex and R/G/B inputs and automatic contrast adjustment for the Total Due bar.
 - **Logo Watermark**: Upload PNG, JPG, or WebP logos (up to 10 MB) rendered as a subtle centered background watermark on every page.

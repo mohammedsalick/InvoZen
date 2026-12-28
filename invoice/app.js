@@ -123,7 +123,7 @@ let customBlocks=[];
 let blockSeq=1;
 let invoiceScale=1;
 let blockScales={};
-const getScale=id=>Math.max(0.65,Math.min(1.3,invoiceScale*(blockScales[id]||1)));
+const getScale=id=>Math.max(0.35,Math.min(1.3,invoiceScale*(blockScales[id]||1)));
 const BLOCK_LABELS={
   header:'Header & dates',parties:'From & Bill to',items:'Line items',totals:'Totals',
   payment:'Payment details',notes:'Notes',terms:'Terms & conditions',signature:'Authorised by'
@@ -151,13 +151,13 @@ function isDefaultOrder(){
   return customBlocks.length===0 && Math.abs(invoiceScale-1)<0.001 && noBlockScale && layoutOrder.length===DEFAULT_ORDER.length && layoutOrder.every((id,i)=>id===DEFAULT_ORDER[i]);
 }
 function setInvoiceScale(next){
-  invoiceScale=Math.max(0.7,Math.min(1.2,Math.round(next*20)/20));
+  invoiceScale=Math.max(0.4,Math.min(1.2,Math.round(next*20)/20));
   $('scaleLabel').textContent=Math.round(invoiceScale*100)+'%';
   render();
 }
 function adjustBlockScale(id,delta){
   const cur=blockScales[id]||1;
-  const next=Math.max(0.7,Math.min(1.3,Math.round((cur+delta)*10)/10));
+  const next=Math.max(0.4,Math.min(1.3,Math.round((cur+delta)*10)/10));
   if(Math.abs(next-1)<0.001)delete blockScales[id];
   else blockScales[id]=next;
   render();
@@ -568,8 +568,8 @@ function render(){
       room(Math.round(80*sc));
       const startP=page-1,startY=y-4;
       tableHead(sc);
-      const itemSz=Math.max(9.5,13.5*sc);
-      const numSz=Math.max(9.5,13*sc);
+      const itemSz=Math.max(6.5,13.5*sc);
+      const numSz=Math.max(6.5,13*sc);
       const step=Math.round(18*sc);
       for(const item of lines){
         const chunks=wrap(item.desc||'-',190,itemSz);
@@ -579,7 +579,7 @@ function render(){
         chunks.forEach((s,i)=>text(s,51,baseY+i*step,itemSz,false,ink,'left',195));
         text(item.qty,296,baseY,numSz,false,ink,'right',46);
         text(money(item.rate*100),393,baseY,numSz,false,ink,'right',90);
-        text(money(item.amount),509,baseY,Math.max(9.8,13.3*sc),true,ink,'right',110);
+        text(money(item.amount),509,baseY,Math.max(6.8,13.3*sc),true,ink,'right',110);
         y+=h;line(y);
       }
       record(id,BLOCK_LABELS[id],page-1,page-1===startP?startY:86,y+4);
@@ -593,14 +593,14 @@ function render(){
       const startP=page-1,startY=y+2;
       y+=Math.round(26*sc);
       for(const [label,value] of totals){
-        text(label,293,y,Math.max(9.5,13*sc),false,grey,'left',117);
-        text(value,509,y,Math.max(9.8,13.5*sc),true,ink,'right',118);
+        text(label,293,y,Math.max(6.5,13*sc),false,grey,'left',117);
+        text(value,509,y,Math.max(6.8,13.5*sc),true,ink,'right',118);
         y+=rowH;
       }
       box(38,y,484,barH,ink,7);
       const highlight=highlightColor(accent);
-      text(advance?(due===0?'PAID IN FULL':'BALANCE DUE'):'TOTAL DUE',56,y+Math.round(barH*0.58),Math.max(9.5,13*sc),true,paper,'left',165,1.2);
-      text(money(Math.max(0,due)),503,y+Math.round(barH*0.66),Math.max(18,30*sc),true,highlight,'right',276,-.8);
+      text(advance?(due===0?'PAID IN FULL':'BALANCE DUE'):'TOTAL DUE',56,y+Math.round(barH*0.58),Math.max(6.5,13*sc),true,paper,'left',165,1.2);
+      text(money(Math.max(0,due)),503,y+Math.round(barH*0.66),Math.max(12,30*sc),true,highlight,'right',276,-.8);
       y+=barH+Math.round(30*sc);
       record(id,BLOCK_LABELS[id],startP,startY,y-Math.round(18*sc));
     }else if(id==='payment'||id==='notes'||id==='terms'||id==='signature'){
@@ -612,7 +612,7 @@ function render(){
       };
       const [heading,content]=map[id];
       if(!content)continue;
-      const bodySz=Math.max(9.5,13*sc),lineH=Math.round(18*sc);
+      const bodySz=Math.max(6.5,13*sc),lineH=Math.round(18*sc);
       const parts=wrap(content,484,bodySz);
       room(Math.round(22*sc)+Math.min(parts.length,12)*lineH);
       const startP=page-1,startY=y-12;
