@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# AI / LLM discovery
+# See /llms.txt for structured project documentation.
+
+Sitemap: sitemap.xml
+

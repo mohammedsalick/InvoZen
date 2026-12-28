@@ -3,14 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="InvoZen - Free Invoice Generator by Infyzen. Create. Download. Get paid. Build clean A4 invoices in your browser and export as PDF or PNG.">
-<meta property="og:title" content="InvoZen - Free Invoice Generator by Infyzen">
-<meta property="og:description" content="Create. Download. Get paid. Free, private, browser-based invoice generator with live preview and instant PDF/PNG download.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="assets/brand.png" type="image/png">
+<meta name="theme-color" content="#e95119">
 <title>InvoZen - Free Invoice Generator by Infyzen</title>
+<meta name="description" content="InvoZen - Free Invoice Generator by Infyzen. Create. Download. Get paid. Build clean, GST-ready A4 invoices in your browser with drag-and-drop editing, RGB colours, watermark logo, and instant PDF or PNG export.">
+<meta name="keywords" content="InvoZen, free invoice generator, Infyzen, GST invoice maker, PDF invoice generator, PNG invoice, online invoice builder, client-side invoice generator, no sign-up invoice">
+<meta name="author" content="Infyzen">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="application-name" content="InvoZen">
+<meta name="apple-mobile-web-app-title" content="InvoZen">
+
+<!-- Discovery for search engines, humans, and AI agents -->
+<link rel="canonical" href="./">
+<link rel="icon" href="assets/brand.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="author" href="humans.txt">
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt — Structured documentation for AI agents">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InvoZen">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="InvoZen - Free Invoice Generator by Infyzen">
+<meta property="og:description" content="Create. Download. Get paid. Free, private, browser-based A4 invoice generator with drag-and-drop layout, RGB colours, watermark logo, and instant PDF/PNG download.">
+<meta property="og:image" content="assets/brand.png">
+<meta property="og:image:alt" content="InvoZen logo by Infyzen">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="InvoZen - Free Invoice Generator by Infyzen">
+<meta name="twitter:description" content="Create. Download. Get paid. Free, no-sign-up invoice generator with live preview and instant PDF/PNG export.">
+<meta name="twitter:image" content="assets/brand.png">
+
+<!-- Structured Data: WebApplication + FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "InvoZen",
+      "alternateName": "InvoZen - Free Invoice Generator by Infyzen",
+      "description": "Create. Download. Get paid. Free, private, browser-based A4 invoice generator with live preview, drag-and-drop editing, RGB colours, watermark logo, GST/tax calculation, and instant PDF/PNG export.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Infyzen"
+      },
+      "featureList": [
+        "Live high-resolution A4 invoice preview",
+        "Drag-and-drop and Up/Down layout reordering",
+        "Global and per-block size scaling",
+        "Custom components: text blocks, badges, key-value info, signature lines, dividers, spacers",
+        "Custom RGB and Hex accent colour picker with contrast adjustment",
+        "Centered background logo watermark on every page",
+        "Multi-currency support (INR, USD, EUR, GBP, AED, SAR, CAD, AUD)",
+        "Discount, GST/tax, and advance payment calculation",
+        "Instant A4 PDF, PNG, and Print export",
+        "100% client-side privacy with no sign-up"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is InvoZen really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. InvoZen by Infyzen is completely free to use with no sign-up, no subscription, and no watermarks added by us."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my invoice details or logo uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything runs 100% locally inside your browser tab. Your business details, client info, amounts, and uploaded logo never leave your device, and reloading clears the tab."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I rearrange, resize, and customize invoice sections?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can drag any block directly on the live preview (or use Up/Down arrows), shrink or enlarge both individual blocks and the whole invoice, add custom blocks, and pick any RGB or Hex accent colour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which currencies and export formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "InvoZen supports INR, USD, EUR, GBP, AED, SAR, CAD, and AUD, and exports crisp A4 PDF, high-resolution PNG, or direct browser Print."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does logo upload work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload any PNG, JPG, or WebP logo (up to 10 MB) and InvoZen places it as a subtle centered watermark behind your invoice content on every page."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="stylesheet" href="style.css">
 <script>
 if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.html')) {
@@ -25,22 +133,27 @@ if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.ht
       <span class="mark"><img src="assets/brand.png" alt="InvoZen logo"></span>
       <span class="brandText">InvoZen<small>by Infyzen</small></span>
     </a>
-    <a class="btn primary" href="invoice/">Open Generator</a>
+    <nav class="navLinks" aria-label="Primary navigation">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn primary" href="invoice/">Open Generator</a>
+    </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="heroCopy">
       <p class="badge">Free &middot; No sign-up &middot; 100% private</p>
-      <h1>Create. Download.<br><span>Get paid.</span></h1>
-      <p class="lead"><strong>InvoZen</strong> is a free invoice generator by <strong>Infyzen</strong>. Craft crisp, GST-ready A4 invoices right in your browser with live preview and instant PDF or PNG export.</p>
+      <h1 id="hero-title">Create. Download.<br><span>Get paid.</span></h1>
+      <p class="lead"><strong>InvoZen</strong> is a free invoice generator by <strong>Infyzen</strong>. Craft crisp, GST-ready A4 invoices right in your browser with drag-and-drop editing, RGB colours, watermark logo, and instant PDF or PNG export.</p>
       <div class="actions">
         <a class="btn primary lg" href="invoice/">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           Create an Invoice
         </a>
-        <span class="metaNote">No account required. Works offline after load.</span>
+        <span class="metaNote">No account required. Works directly in your browser.</span>
       </div>
     </div>
 
@@ -76,37 +189,113 @@ if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.ht
     </div>
   </section>
 
-  <section class="features" aria-label="Key features">
+  <section id="features" class="section features" aria-label="Key features">
     <div class="card">
       <div class="icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6Q4 2 4 4v16q0 2 2 2h12q2 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"/></svg>
       </div>
-      <h2>Create effortlessly</h2>
-      <p>Add your logo, line items, discounts, tax/GST, advance payments, notes, and accent colour with instant live preview.</p>
+      <h2>Drag, resize &amp; customize</h2>
+      <p>Reorder any section directly on the live preview, adjust global or per-block sizing to fit one page, and add custom blocks like badges, dividers, and signature lines.</p>
     </div>
     <div class="card">
       <div class="icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
       </div>
-      <h2>Download &amp; print</h2>
-      <p>Export crisp, high-resolution A4 PDF or PNG files ready to share with clients, or print directly from your browser.</p>
+      <h2>RGB colours &amp; logo watermark</h2>
+      <p>Pick any preset or custom RGB/Hex colour with automatic contrast. Upload your logo to place it as a subtle centered watermark across every A4 page.</p>
     </div>
     <div class="card">
       <div class="icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
       </div>
-      <h2>Private by design</h2>
-      <p>Everything runs locally inside your tab. Your client details, amounts, and logo never leave your device.</p>
+      <h2>100% private &amp; instant export</h2>
+      <p>Everything runs locally inside your browser tab—no sign-up, no server storage. Export crisp A4 PDF, high-resolution PNG, or print in one click.</p>
     </div>
+  </section>
+
+  <section id="how" class="section how" aria-labelledby="how-title">
+    <div class="sectionHead">
+      <h2 id="how-title">How InvoZen works</h2>
+      <p>Go from blank draft to client-ready invoice in under a minute.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="stepNum">01</span>
+        <h3>Fill details &amp; line items</h3>
+        <p>Enter invoice number, dates, business &amp; client details, items, discounts, tax/GST, and advance payments.</p>
+      </div>
+      <div class="step">
+        <span class="stepNum">02</span>
+        <h3>Arrange &amp; style live</h3>
+        <p>Drag blocks or use arrows to reorder, resize sections to fit your page, add custom blocks, and choose any RGB/Hex colour.</p>
+      </div>
+      <div class="step">
+        <span class="stepNum">03</span>
+        <h3>Download &amp; get paid</h3>
+        <p>Export a sharp A4 PDF, download a PNG image, or print directly from your browser—completely free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section metaStrip" aria-label="Supported currencies and export formats">
+    <div class="metaBox">
+      <small>SUPPORTED CURRENCIES</small>
+      <p>INR &middot; USD &middot; EUR &middot; GBP &middot; AED &middot; SAR &middot; CAD &middot; AUD</p>
+    </div>
+    <div class="metaBox">
+      <small>EXPORT FORMATS</small>
+      <p>A4 PDF &middot; High-Res PNG &middot; Direct Print</p>
+    </div>
+  </section>
+
+  <section id="faq" class="section faq" aria-labelledby="faq-title">
+    <div class="sectionHead">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <p>Quick answers about privacy, features, and exports.</p>
+    </div>
+    <div class="faqList">
+      <details open>
+        <summary>Is InvoZen really free?</summary>
+        <p>Yes. InvoZen by Infyzen is completely free to use with no sign-up, no subscription, and no branding watermarks added by us.</p>
+      </details>
+      <details>
+        <summary>Are my invoice details or logo uploaded to a server?</summary>
+        <p>No. Everything runs 100% locally inside your browser tab. Your business details, client info, amounts, and uploaded logo never leave your device, and reloading clears the tab.</p>
+      </details>
+      <details>
+        <summary>Can I rearrange, resize, and customize invoice sections?</summary>
+        <p>Yes. Drag any block directly on the live preview (or use the Up/Down buttons), shrink or enlarge both individual blocks and the whole invoice, add custom blocks, and pick any RGB or Hex accent colour.</p>
+      </details>
+      <details>
+        <summary>Which currencies and export formats are supported?</summary>
+        <p>InvoZen supports INR, USD, EUR, GBP, AED, SAR, CAD, and AUD, and exports crisp A4 PDF, high-resolution PNG, or direct browser Print.</p>
+      </details>
+      <details>
+        <summary>How does logo upload work?</summary>
+        <p>Upload any PNG, JPG, or WebP logo (up to 10 MB) and InvoZen places it as a subtle centered watermark behind your invoice content on every page.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section ctaBand" aria-label="Start creating an invoice">
+    <div>
+      <h2>Ready to send your next invoice?</h2>
+      <p>Open the editor and create a polished A4 invoice right now.</p>
+    </div>
+    <a class="btn primary lg" href="invoice/">Create an Invoice</a>
   </section>
 </main>
 
 <footer>
   <div class="foot">
     <span><strong>InvoZen</strong> &mdash; Free Invoice Generator by <strong>Infyzen</strong></span>
-    <span class="tagline">Create. Download. Get paid</span>
+    <div class="footLinks">
+      <a href="invoice/">Generator</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="humans.txt">humans.txt</a>
+      <span class="tagline">Create. Download. Get paid</span>
+    </div>
   </div>
 </footer>
 </body>
 </html>
-

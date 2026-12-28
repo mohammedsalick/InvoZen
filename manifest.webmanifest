@@ -1,0 +1,17 @@
+{
+  "name": "InvoZen - Free Invoice Generator by Infyzen",
+  "short_name": "InvoZen",
+  "description": "Create. Download. Get paid. Free, private, browser-based A4 invoice generator with live preview, drag-and-drop editing, and instant PDF/PNG export.",
+  "start_url": "./invoice/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e95119",
+  "icons": [
+    {
+      "src": "assets/brand.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+

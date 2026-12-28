@@ -1,0 +1,35 @@
+# InvoZen
+
+> Create. Download. Get paid.
+> InvoZen - Free Invoice Generator by Infyzen.
+
+InvoZen is a free, zero-dependency, browser-based invoice generator built by Infyzen. Users can create clean, GST-ready A4 invoices, customize accent colours with RGB/Hex, upload a company logo as a background watermark, drag-and-drop or resize every section directly from the live preview, and export high-resolution PDF, PNG, or print-ready documents.
+
+## Pages
+
+- [Home](./): Overview of InvoZen, features, supported currencies, and FAQ.
+- [Invoice Generator](invoice/): Full interactive invoice editor with live A4 preview and export tools.
+
+## Key Capabilities
+
+- **Live A4 Preview**: High-resolution canvas rendering identical across preview, Print, PDF, and PNG.
+- **Drag & Arrange Layout**: Reorder invoice sections (Header & dates, From & Bill to, Line items, Totals, Payment details, Notes, Terms & conditions, Authorised by, and custom blocks) directly from the preview or via Up/Down controls.
+- **Resize & Fit to Page**: Global invoice density control (70%–120%) plus per-block size scaling (70%–130%).
+- **Custom Components**: Add Text blocks, Highlight badges, Key-value info blocks, Signature lines, Divider rules, and Spacers.
+- **RGB / Hex Colours**: 5 preset swatches plus a custom colour picker with live Hex and R/G/B inputs and automatic contrast adjustment for the Total Due bar.
+- **Logo Watermark**: Upload PNG, JPG, or WebP logos (up to 10 MB) rendered as a subtle centered background watermark on every page.
+- **Tax, Discount & Advance**: Automatic minor-unit currency calculations for subtotal, percentage discount, tax/GST, advance paid, and balance due.
+- **Multi-Currency**: INR, USD, EUR, GBP, AED, SAR, CAD, and AUD.
+- **Export Formats**: Client-side A4 PDF, high-resolution PNG, and direct browser Print.
+
+## Privacy & Architecture
+
+- **100% Client-Side**: All calculations, rendering, and PDF generation run inside the user's browser tab.
+- **No Sign-Up / No Tracking**: No accounts, no backend database, and no uploads of user data or logos. Reloading the tab clears entries.
+- **Tech Stack**: Semantic HTML5, CSS3, Vanilla JavaScript, local Inter fonts, Canvas 2D renderer, minimal native PDF generator.
+
+## Attribution
+
+- **Product**: InvoZen
+- **Creator**: Infyzen
+- **License / Credits**: See [humans.txt](humans.txt)
